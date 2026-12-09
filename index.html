@@ -45,6 +45,9 @@ h1{margin:.3cqw 0 0;font-size:5.4cqw;line-height:1;color:var(--rust)}
 .yrs{display:inline-flex;gap:.5cqw;margin-top:1.6cqw;padding:.5cqw;background:var(--line);border-radius:999px}
 .yrs button{min-height:44px;padding:0 2cqw;border:0;border-radius:999px;background:transparent;font-size:1.5cqw;font-weight:700}
 .yrs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.gear{position:absolute;right:2.31%;top:4%;width:max(4.23%,40px);aspect-ratio:1;padding:0;border:0;border-radius:50%;background:transparent;display:grid;place-items:center;z-index:2;transition:transform .5s cubic-bezier(.2,1.4,.4,1),background .2s}
+.gear img{width:100%;height:100%}
+.gear:hover,.gear:focus-visible{transform:rotate(72deg) scale(1.12);background:rgba(255,255,255,.6)}
 .yrs2{display:none;justify-content:center;margin-top:18px}
 .yrs2 .yrs{gap:6px;padding:6px}.yrs2 .yrs button{font-size:15px;padding:0 20px}
 @media(max-width:640px){
@@ -62,10 +65,11 @@ h1{margin:.3cqw 0 0;font-size:5.4cqw;line-height:1;color:var(--rust)}
     <header class="hd">
       <div class="cloth">
         <div class="deco" aria-hidden="true" id="deco"></div>
+        <button type="button" class="gear" id="gear" aria-label="Settings" data-ta="settings" title="Settings"><img src="img/flower.svg" alt=""></button>
         <div class="plate"><div>
-          <div class="fam disp">FAMILY</div>
-          <h1 class="disp">SUNDAYS</h1>
-          <p>Every other Sunday.<br>Who's bringing lunch?</p>
+          <div class="fam disp" data-t="fam">FAMILY</div>
+          <h1 class="disp" data-t="sun">SUNDAYS</h1>
+          <p data-h="tag">Every other Sunday.<br>Who's bringing lunch?</p>
           <div class="yrs" role="group" aria-label="Year" data-yrs></div>
         </div></div>
       </div>
@@ -87,10 +91,10 @@ h1{margin:.3cqw 0 0;font-size:5.4cqw;line-height:1;color:var(--rust)}
 </style>
     <p class="note" id="status" role="status"></p>
     <form class="codef" id="codef">
-      <h2 class="disp">Pull up a chair</h2>
-      <p>Enter your family code to see the schedule.</p>
-      <label for="code" style="position:absolute;left:-9999px">Family code</label>
-      <div class="cr"><input type="text" id="code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Family code"><button class="btn" type="submit">Open</button></div>
+      <h2 class="disp" data-t="chair">Pull up a chair</h2>
+      <p data-t="enter">Enter your family code to see the schedule.</p>
+      <label for="code" style="position:absolute;left:-9999px" data-t="codeph">Family code</label>
+      <div class="cr"><input type="text" id="code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Family code" data-tp="codeph"><button class="btn" type="submit" data-t="openbtn">Open</button></div>
     </form>
 
 <style>
@@ -118,7 +122,7 @@ h1{margin:.3cqw 0 0;font-size:5.4cqw;line-height:1;color:var(--rust)}
 .fair{margin:0;font-size:14px;line-height:1.5;color:var(--mut)}
 .no26{background:#fff;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:8px;justify-content:center;flex:1}
 .no26 h3{margin:0;font-size:24px}.no26 p{margin:0;color:var(--mut)}
-@media(max-width:600px){.nxt h2{font-size:32px;max-width:200px}.nxt img{width:90px;right:16px}.tile{padding:16px}.tile .nm{font-size:20px}.tile>img{width:44px}}
+@media(max-width:600px){.nxt h2{font-size:32px;max-width:230px}.nxt img{width:90px;right:16px}.tile{padding:16px}.tile .nm{font-size:20px}.tile>img{width:44px}}
 </style>
     <div id="app" hidden>
     <section class="up" aria-labelledby="up-next">
@@ -157,11 +161,11 @@ footer .ic{display:flex;gap:14px}footer .ic img{width:32px}
     <section class="sch" aria-labelledby="sched">
       <div class="shd">
         <div>
-          <div class="kick disp">THE SCHEDULE</div>
+          <div class="kick disp" data-t="sched">THE SCHEDULE</div>
           <h2 class="disp" id="sched">2027</h2>
         </div>
         <div class="side2">
-          <p>Each Sunday is suggested to whoever has the fewest this year, then whoever hosted longest ago. Anyone can still take any date.</p>
+          <p data-t="how">When you sign up, we suggest whoever has the fewest Sundays this year, then whoever hosted longest ago. Anyone can still take any date.</p>
           <div class="legend" id="legend"></div>
         </div>
       </div>
@@ -171,14 +175,22 @@ footer .ic{display:flex;gap:14px}footer .ic img{width:32px}
 
     <footer>
       <div class="ic" aria-hidden="true"><img src="img/tomato.svg" alt=""><img src="img/broccoli.svg" alt=""><img src="img/eggplant.svg" alt=""><img src="img/lemon.svg" alt=""></div>
-      <button type="button" class="link" id="chg">Change family code</button>
+      <button type="button" class="link" id="chg" data-t="chg">Change family code</button>
     </footer>
   </main>
 </div>
 
 <style>
-.ov{position:fixed;inset:0;background:rgb(40 18 8/.55);display:none;align-items:flex-end;justify-content:center;padding:14px;z-index:9}
-.ov.on{display:flex}
+.ov{position:fixed;inset:0;background:rgb(40 18 8/.55);display:none;align-items:flex-end;justify-content:center;padding:14px;z-index:9;opacity:0;transition:opacity .25s ease}
+.ov.on{display:flex}.ov.show{opacity:1}
+.ov .sheet{transform:translateY(60%);transition:transform .5s cubic-bezier(.2,1.25,.35,1)}
+.ov.show .sheet{transform:none}
+.ov .fld,.ov .picks button{opacity:0;transform:translateY(10px);transition:opacity .3s ease,transform .4s cubic-bezier(.2,1.4,.4,1)}
+.ov.show .fld,.ov.show .picks button{opacity:1;transform:none}
+.ov.show .fld{transition-delay:.15s}
+.ov.show .picks button img{animation:spin .6s cubic-bezier(.2,1.4,.4,1) both;animation-delay:inherit}
+@keyframes spin{from{transform:rotate(-120deg) scale(.3)}to{transform:none}}
+@media(min-width:601px){.ov .sheet{transform:translateY(24px) scale(.92)}}
 @media(min-width:601px){.ov{align-items:center}}
 .sheet{background:var(--cream);width:min(480px,100%);border-radius:32px;padding:26px;display:flex;flex-direction:column;gap:14px;max-height:calc(100% - 16px);overflow:auto}
 .sheet h3{margin:0;font-size:26px;line-height:1.1}
@@ -187,6 +199,14 @@ footer .ic{display:flex;gap:14px}footer .ic img{width:32px}
 .picks button{min-height:64px;border-radius:20px;border:3px solid transparent;display:flex;align-items:center;gap:10px;padding:8px 12px;font-family:"Bowlby One",sans-serif;font-size:17px;text-align:left}
 .picks button img{width:38px;height:38px;flex:none}
 .picks button[aria-pressed=true]{border-color:var(--ink)}
+.picks button{position:relative}
+.badge{position:absolute;top:-9px;right:10px;font-family:"DM Sans",sans-serif;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--ink);color:#fff}
+.langs{display:grid;gap:8px}
+.langs button{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 14px;border-radius:16px;border:3px solid transparent;background:#fff;font-weight:700;font-size:16px;text-align:left}
+.langs button[aria-checked=true]{border-color:var(--ink)}
+.fl{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--line);font-family:"Bowlby One",sans-serif;font-size:12px}
+:lang(nl) h1{font-size:4.7cqw}
+@media(max-width:640px){:lang(nl) h1{font-size:5.4cqw}}
 .sheet label{font-weight:700;font-size:15px}
 .sheet input[type=text]{width:100%;font:inherit;font-size:16px;padding:12px 16px;border-radius:16px;border:2px solid var(--line);background:#fff;margin-top:6px}
 .chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500!important}
@@ -200,185 +220,30 @@ footer .ic{display:flex;gap:14px}footer .ic img{width:32px}
     <h3 class="disp" id="sh">Sunday</h3>
     <p class="sug" id="shsug"></p>
     <div class="picks" id="picks"></div>
-    <div><label for="memo">What's for lunch? (optional)</label><input type="text" id="memo" maxlength="80" placeholder="e.g. lasagne and salad"></div>
-    <label class="chk"><input type="checkbox" id="off"> Not happening this time (won't count)</label>
-    <div class="acts">
-      <button class="btn ghost" id="cancel" type="button">Cancel</button>
-      <button class="btn" id="save" type="button">Save</button>
+    <div class="fld"><label for="memo" data-t="memo">What's for lunch? (optional)</label><input type="text" id="memo" maxlength="80" placeholder="e.g. lasagne and salad" data-tp="memoph"></div>
+    <label class="chk fld"><input type="checkbox" id="off"> <span data-t="offl">Not happening this time (won't count)</span></label>
+    <div class="acts fld">
+      <button class="btn ghost" id="cancel" type="button" data-t="cancel">Cancel</button>
+      <button class="btn" id="save" type="button" data-t="save">Save</button>
     </div>
+  </div>
+</div>
+<div class="ov" id="ovs" role="dialog" aria-modal="true" aria-labelledby="sth">
+  <div class="sheet">
+    <h3 class="disp fld" id="sth" data-t="settings">Settings</h3>
+    <div class="fld" style="display:flex;flex-direction:column;gap:8px">
+      <div style="font-weight:700;font-size:15px" data-t="lang">Language</div>
+      <div class="langs" role="radiogroup" aria-labelledby="sth">
+        <button type="button" role="radio" data-lang="en"><span class="fl" aria-hidden="true">EN</span>English</button>
+        <button type="button" role="radio" data-lang="nl"><span class="fl" aria-hidden="true">NL</span>Nederlands (Vlaams)</button>
+      </div>
+    </div>
+    <div class="acts fld"><button class="btn" id="sclose" type="button" data-t="close">Close</button></div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
 
-<script>
-{
-// Names are not in this file: they load from the database once the family code is entered.
-const STY=[
-  {icon:"tomato",color:"#D24A2E",dash:"#D24A2E",pastel:"#F5D3CA",mat:"#F5D3CA",txt:"#FFFFFF"},
-  {icon:"broccoli",color:"#3F7A4E",dash:"#4A9A55",pastel:"#D3E7D0",mat:"#D3E7D0",txt:"#FFFFFF"},
-  {icon:"eggplant",color:"#2E22A8",dash:"#2E22A8",pastel:"#D9DCF4",mat:"#BFC4EE",txt:"#FFFFFF"},
-  {icon:"lemon",color:"#F2CB4C",dash:"#D9A92A",pastel:"#F7E6B0",mat:"#F7E6B0",txt:"#1E1A16"}];
-const SEASON=["sprouts","parsnip","leek","asparagus","radish","strawberry","cherries","blueberries","pear","pumpkin","carrot","cabbage"];
-const MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
-const im=n=>"img/"+n+".svg";
-const pad=n=>String(n).padStart(2,"0");
-const key=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const $=id=>document.getElementById(id);
-const today=new Date();today.setHours(0,0,0,0);
-const ALL=[];for(let k=0;k<=110;k++){const d=new Date(2026,11,13+14*k);ALL.push(d)}
-const nextSun=ALL.find(d=>d>=today)||ALL[ALL.length-1];
-const years=[...new Set(ALL.map(d=>d.getFullYear()))].filter(y=>y<=Math.max(2027,today.getFullYear()+1));
-let year=nextSun.getFullYear(),data={},db=null,live=false,cur=null,sel="",FS=null,P=[];
-const S_={};const sty=p=>S_[p]||STY[0];
-function setPeople(names){P=names.filter(n=>typeof n==="string"&&n).slice(0,8);P.forEach((n,i)=>S_[n]=STY[i%4])}
-const LS="family-sundays-code";
-let CODE="";try{CODE=localStorage.getItem(LS)||""}catch(e){}
-const hm=location.hash.match(/^#code=([A-Za-z0-9_-]{10,64})$/);
-if(hm){CODE=hm[1];try{localStorage.setItem(LS,CODE)}catch(e){}history.replaceState(null,"",location.pathname+location.search)}
 
-// ---- static decoration (from the design) ----
-const SIDE=[["pear",260,"l",-71,130,-16],["eggplant",300,"r",-82,150,20],["tomato",720,"l",-66,120,0],["lemon",820,"r",-66,120,-18],["grapes",1220,"l",-77,140,-10],["broccoli",1300,"r",-66,120,8],["carrot",1720,"l",-77,140,-30],["strawberry",1780,"r",-60,110,12],["cherries",2200,"l",-66,120,-6],["pumpkin",2260,"r",-82,150,0]];
-$("side").innerHTML=SIDE.map(([n,t,s,o,w,r])=>`<img src="${im(n)}" alt="" style="top:${t}px;${s==="l"?"left":"right"}:${o}px;width:${w}px;transform:rotate(${r}deg)">`).join("");
-const LEAF=[[50.77,1.37,9],[58.26,5.59,27],[64.64,13.62,45],[69.27,24.68,63],[71.71,37.67,81],[71.71,51.33,99],[69.27,64.32,117],[64.64,75.38,135],[58.26,83.41,153],[50.77,87.63,171],[42.89,87.63,189],[35.39,83.41,207],[29.01,75.38,225],[24.38,64.32,243],[21.94,51.33,261],[21.94,37.67,279],[24.38,24.68,297],[29.01,13.62,315],[35.39,5.59,333],[42.89,1.37,351]];
-const RING=[["tomato",46.15,1.67,7.69,0],["cherries",54.65,6.82,5.19,6],["broccoli",60.28,9.62,7.69,13],["blueberries",66.38,21.6,5.19,19],["lemon",69.02,30.46,7.69,25],["radish",70.87,45.5,5.19,31],["eggplant",69.02,56.21,7.69,38],["peapod",66.38,69.4,5.19,44],["strawberry",60.28,77.04,7.69,50],["flower",54.65,84.18,5.19,57],["grapes",46.15,85,7.69,63],["cherries",40.15,84.18,5.19,69],["pear",32.02,77.04,7.69,76],["blueberries",28.42,69.4,5.19,82],["carrot",23.29,56.21,7.69,88],["radish",23.94,45.5,5.19,94],["tomato",23.29,30.46,7.69,101],["peapod",28.42,21.6,5.19,107],["lemon",32.02,9.62,7.69,113],["flower",40.15,6.82,5.19,120]];
-const SEATS=[[4.9,18.17,-7,-14],[4.9,62.33,6,12],[82.79,18.17,7,14],[82.79,62.33,-6,-12]];
-function drawDeco(){
-  let h=LEAF.map(([l,t,r])=>`<img src="${im("leaf")}" alt="" style="left:${l}%;top:${t}%;width:6.35%;transform:rotate(${r}deg)">`).join("");
-  h+=RING.map(([n,l,t,w,r])=>`<img src="${im(n)}" alt="" style="left:${l}%;top:${t}%;width:${w}%;transform:rotate(${r}deg)">`).join("");
-  h+=SEATS.map(([l,t,r1,r2],i)=>{const s=STY[i],name=P[i];
-    return `<div class="mat" style="left:${l}%;top:${t}%;width:13.85%;height:24%;background:${s.mat};transform:rotate(${r1}deg)"></div>`+
-    `<div class="dish" style="left:${l-.19}%;top:${t}%;width:12.69%;height:22%"></div>`+
-    `<img src="${im(s.icon)}" alt="" style="left:${l+3.08}%;top:${t+5.66}%;width:6.15%;transform:rotate(${r2}deg)">`+
-    `<img src="${im("fork")}" alt="" style="left:${l-2.69}%;top:${t+2.66}%;width:1.63%;height:16.67%">`+
-    `<img src="${im("knife")}" alt="" style="left:${l+13.37}%;top:${t+2.66}%;width:1.63%;height:16.67%">`+
-    (name?`<div class="tag" style="left:${l+6.16}%;top:${t+24.66}%;--r:${r1>0?2.4:-2.8}deg">${esc(name)}</div>`:"")}).join("");
-  h+=`<img src="${im("flower")}" alt="" style="left:93.46%;top:4%;width:4.23%"><img src="${im("radish")}" alt="" style="left:3.85%;top:48.33%;width:3.85%;transform:rotate(-14deg)"><img src="${im("cherries")}" alt="" style="left:92.31%;top:48%;width:4.23%;transform:rotate(12deg)">`;
-  $("deco").innerHTML=h;
-}
-drawDeco();
-
-// ---- schedule logic ----
-function stats(y){
-  const rows=ALL.filter(d=>d.getFullYear()===y).map(d=>{const k=key(d);return{d,k,e:data[k]||{},past:d<today}});
-  const c={};P.forEach(p=>c[p]={done:0,plan:0,last:""});
-  rows.forEach(r=>{const h=r.e.host;if(!r.e.off&&c[h]){r.past?c[h].done++:c[h].plan++;if(r.k>c[h].last)c[h].last=r.k}});
-  const counted=rows.filter(r=>!r.e.off).length;
-  const sim={},last={};P.forEach(p=>{sim[p]=c[p].done+c[p].plan;last[p]=c[p].last});
-  rows.forEach(r=>{if(r.past||r.e.off||c[r.e.host])return;
-    const s=[...P].sort((a,b)=>sim[a]-sim[b]||(last[a]<last[b]?-1:last[a]>last[b]?1:0)||P.indexOf(a)-P.indexOf(b))[0];
-    r.sug=s;sim[s]++;last[s]=r.k});
-  return{rows,c,fair:counted/Math.max(P.length,1),counted};
-}
-const half=x=>{const r=Math.round(x*2)/2,w=Math.floor(r);return r%1?(w?w:"")+"½":String(r)};
-const nice=d=>"Sunday "+d.getDate()+" "+MON[d.getMonth()];
-
-function render(){
-  document.querySelectorAll("[data-yrs]").forEach(g=>g.innerHTML=years.map(y=>`<button type="button" data-y="${y}" aria-pressed="${y===year}">${y}</button>`).join(""));
-  if(!P.length)return;
-  const S=stats(year);
-  // next Sunday card
-  const N=stats(nextSun.getFullYear()).rows.find(r=>r.k===key(nextSun));
-  const has=P.includes(N.e.host),who=has?N.e.host:N.sug,s=sty(who);
-  const days=Math.round((nextSun-today)/864e5);
-  let body;
-  if(N.e.off)body=`<div class="big disp">No Family Sunday this time</div><p>This one is skipped and doesn't count.</p>`;
-  else if(has)body=`<div class="big disp">${esc(who)} is bringing lunch</div><p>${N.e.note?esc(N.e.note):"Sorted. See you on Sunday."}</p>`;
-  else body=`<div class="big disp">Still an empty plate</div><p>It's ${esc(who)}'s turn to keep it even, but anyone can take it.</p>`;
-  const bstyle=has||N.e.off?"":`background:${s.color};border-color:${s.color};color:${s.txt}`;
-  $("next").innerHTML=`<div class="nxt" style="background:${N.e.off?"#EADFCD":s.pastel}"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div class="kick disp" id="up-next">NEXT FAMILY SUNDAY</div><div class="pill">${days===0?"today":days===1?"tomorrow":"in "+days+" days"}</div></div><h2 class="disp">${nice(nextSun)}</h2>${N.e.off?"":`<img src="${im(s.icon)}" alt="">`}</div>`+
-    `<div class="nxb">${body}<div class="go"><button type="button" class="btn ${has||N.e.off?"ghost":""}" data-k="${N.k}" style="${bstyle}" ${live?"":"disabled"}><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8a2 2 0 0 0 2 2v8"></path><path d="M5 3v5a2 2 0 0 0 4 0V3"></path><path d="M17 21V3c-2 1-3 4-3 7s1 4 3 4"></path></svg><span>${has||N.e.off?"Change":"I'll bring lunch"}</span></button></div></div>`;
-  // people tiles
-  if(year<2027){
-    $("ppl").innerHTML=`<div class="no26"><h3 class="disp">No tally for 2026</h3><p>The count starts fresh on 1 January 2027, so the December Sundays don't count toward anyone's total. You can still sign up for them below.</p></div>`;
-  }else{
-    const slots=Math.max(1,Math.ceil(S.fair));
-    $("ppl").innerHTML=`<div class="tiles">`+P.map(p=>{const x=S.c[p],st=sty(p),n=x.done+x.plan;
-      let sl="";for(let i=0;i<Math.max(slots,n);i++)sl+=i<n?`<div class="slot f"><img src="${im(st.icon)}" alt=""></div>`:`<div class="slot" style="border-color:${st.dash}"></div>`;
-      return `<div class="tile" style="background:${st.pastel}"><img src="${im(st.icon)}" alt=""><div class="nm disp">${esc(p)}</div><div class="sm">${n?x.plan+" planned · "+x.done+" done":"Nothing planned yet"}</div><div class="slots" aria-hidden="true">${sl}</div></div>`}).join("")+`</div>`+
-      `<p class="fair">${S.counted} Family Sundays in ${year}, so a fair share is about ${half(S.fair)} each. Every empty plate fills with your produce when you sign up.</p>`;
-  }
-  // schedule
-  $("sched").textContent=year;
-  $("legend").innerHTML=P.map(p=>`<div class="chip" style="background:${sty(p).pastel}"><img src="${im(sty(p).icon)}" alt="">${esc(p)}</div>`).join("");
-  const months=[];S.rows.forEach(r=>{let m=months[months.length-1];if(!m||m.i!==r.d.getMonth()){m={i:r.d.getMonth(),rows:[]};months.push(m)}m.rows.push(r)});
-  $("months").innerHTML=months.map(m=>`<div class="mo"><div class="moh"><img src="${im(SEASON[m.i])}" alt=""><h3 class="disp">${MON[m.i]}</h3></div>`+m.rows.map(r=>{
-    const h=r.e.host,hs=P.includes(h),d=r.d.getDate();let t,sub,st,cls="row",rs,cs,btn="";
-    const memo=r.e.note?" · "+esc(r.e.note):"";
-    if(r.e.off){t="No Family Sunday";sub="Skipped this time"+memo;rs="background:#F6EFE4;border-color:#EADFCD";cs="background:#fff";cls+=" t"}
-    else if(hs){st=sty(h);t=esc(h);sub=(r.past?"brought lunch":"is bringing lunch")+memo;rs=`background:${st.pastel};border-color:${st.pastel}`;cs="background:#fff";cls+=" t"}
-    else if(r.past){t="Nobody signed up";sub="";rs="background:#fff;border-color:#EADFCD";cs="background:#F6EFE4"}
-    else{st=sty(r.sug);t="Open";sub=esc(r.sug)+"’s turn"+memo;rs=`background:#fff;border-color:${st.dash}`;cs=`background:${st.pastel}`}
-    if(r.past)cls+=" past";
-    else btn=`<button type="button" class="btn ${hs||r.e.off?"ghost":""}" data-k="${r.k}" aria-label="${hs||r.e.off?"Change":"Sign up for"} ${d} ${MON[m.i]}" ${live?"":"disabled"}>${hs||r.e.off?"Change":"Sign up"}</button>`;
-    const icon=r.e.off?"":st?`<img src="${im(st.icon)}" alt="">`:"";
-    return `<div class="${cls}" style="${rs}"><div class="circ" style="${cs}"><span class="disp">${d}</span>${icon}</div><div class="rt"><b>${t}</b>${sub?`<span>${sub}</span>`:""}</div>${btn}</div>`}).join("")+`</div>`).join("");
-}
-
-function status(t){const s=$("status");s.textContent=t;s.classList.toggle("on",!!t)}
-let tt;function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2600)}
-
-function openSheet(k){
-  const d=ALL.find(x=>key(x)===k);if(!d)return;
-  cur=k;const e=data[k]||{};sel=P.includes(e.host)?e.host:"";
-  const r=stats(d.getFullYear()).rows.find(x=>x.k===k);
-  $("sh").textContent=nice(d)+" "+d.getFullYear();
-  $("shsug").textContent=r&&r.sug?"Who's bringing lunch? It's "+r.sug+"'s turn to keep it even.":"Who's bringing lunch?";
-  $("memo").value=e.note||"";$("off").checked=!!e.off;
-  drawPicks();$("ov").classList.add("on");
-  setTimeout(()=>{const b=$("picks").querySelector("button");b&&b.focus()},30);
-}
-function drawPicks(){$("picks").innerHTML=P.map(p=>`<button type="button" data-p="${esc(p)}" aria-pressed="${sel===p}" style="background:${sty(p).pastel}"><img src="${im(sty(p).icon)}" alt="">${esc(p)}</button>`).join("")}
-function close(){$("ov").classList.remove("on");cur=null}
-async function save(){
-  if(!db||!cur)return;const k=cur,note=$("memo").value.trim().slice(0,80),off=$("off").checked;
-  const ref=FS.doc(db,"families",CODE,"sundays",k);$("save").disabled=true;
-  try{
-    if(!sel&&!off&&!note){if(data[k])await FS.deleteDoc(ref)}
-    else await FS.setDoc(ref,{host:sel,note,off,updated:Date.now()});
-    close();toast(sel||off?"Saved":"Cleared");
-  }catch(err){toast("Couldn't save. Check your connection and try again.");console.log(err)}
-  $("save").disabled=false;
-}
-
-document.addEventListener("click",e=>{
-  const y=e.target.closest("button[data-y]");if(y){year=+y.dataset.y;render();return}
-  const b=e.target.closest("button[data-k]");if(b&&!b.disabled)openSheet(b.dataset.k);
-});
-$("picks").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(!b)return;sel=sel===b.dataset.p?"":b.dataset.p;if(sel)$("off").checked=false;drawPicks()});
-$("off").addEventListener("change",()=>{if($("off").checked){sel="";drawPicks()}});
-$("cancel").addEventListener("click",close);
-$("save").addEventListener("click",save);
-$("ov").addEventListener("click",e=>{if(e.target.id==="ov")close()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&cur)close()});
-$("codef").addEventListener("submit",e=>{e.preventDefault();const v=$("code").value.trim();if(!/^[A-Za-z0-9_-]{10,64}$/.test(v)){toast("That code doesn't look right.");return}try{localStorage.setItem(LS,v)}catch(x){}location.reload()});
-$("chg").addEventListener("click",()=>{try{localStorage.removeItem(LS)}catch(x){}location.reload()});
-
-render();
-(async()=>{
-  let cfg=null;
-  try{cfg=(await import("./firebase-config.js")).firebaseConfig}catch(e){}
-  if(!cfg){status("The shared schedule isn't connected to its database yet.");return}
-  if(!CODE){$("codef").classList.add("on");$("chg").hidden=true;return}
-  status("Connecting to the shared schedule…");
-  try{
-    const V="10.14.1";
-    const [A,F]=await Promise.all([import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`),import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`)]);
-    FS=F;db=F.getFirestore(A.initializeApp(cfg));
-  }catch(e){status("Couldn't reach the database. Check your connection and reload.");console.log(e);return}
-  const timer=setTimeout(()=>status("Still loading the shared schedule. Check your connection."),10000);
-  let ps=null;
-  try{ps=await FS.getDoc(FS.doc(db,"families",CODE,"config","people"))}catch(e){console.log(e)}
-  if(!ps||!ps.exists()||!Array.isArray(ps.data().names)){clearTimeout(timer);status("That family code doesn't work. Tap 'Change family code' below to try again.");return}
-  setPeople(ps.data().names);drawDeco();
-  $("app").hidden=false;render();
-  FS.onSnapshot(FS.collection(db,"families",CODE,"sundays"),snap=>{
-    clearTimeout(timer);const m={};
-    snap.docs.forEach(d=>{m[d.id]=d.data()});
-    data=m;live=true;status("");render();
-  },err=>{clearTimeout(timer);status("Couldn't load the shared schedule. Try reloading the page.");console.log(err)});
-})();
-}
-</script>
+<script src="app.js"></script>
 </body>
 </html>
