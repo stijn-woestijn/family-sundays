@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Everything lives under a secret family code: families/{code}/...
+    // Without the code nobody can list or read anything, including the names.
+
+    function people(code) {
+      return get(/databases/$(database)/documents/families/$(code)/config/people).data.names;
+    }
+
+    // The family's names. Readable with the code; written once, never changed from the page.
+    match /families/{code}/config/people {
+      allow read: if code.size() >= 10;
+      allow create: if code.size() >= 10
+        && request.resource.data.keys().hasOnly(['names'])
+        && request.resource.data.names is list
+        && request.resource.data.names.size() >= 2
+        && request.resource.data.names.size() <= 8;
+    }
+
+    // One document per Sunday: families/{code}/sundays/{yyyy-mm-dd}
+    match /families/{code}/sundays/{day} {
+      allow read, delete: if code.size() >= 10;
+      allow create, update: if code.size() >= 10
+        && day.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && request.resource.data.keys().hasOnly(['host', 'note', 'off', 'updated'])
+        && (request.resource.data.host == '' || request.resource.data.host in people(code))
+        && request.resource.data.note is string
+        && request.resource.data.note.size() <= 80
+        && request.resource.data.off is bool;
+    }
+  }
+}
