@@ -76,17 +76,19 @@ function applyLang(){
 
 // ---- static decoration (from the design) ----
 const SIDE=[["pear",260,"l",-71,130,-16],["eggplant",300,"r",-82,150,20],["tomato",720,"l",-66,120,0],["lemon",820,"r",-66,120,-18],["grapes",1220,"l",-77,140,-10],["broccoli",1300,"r",-66,120,8],["carrot",1720,"l",-77,140,-30],["strawberry",1780,"r",-60,110,12],["cherries",2200,"l",-66,120,-6],["pumpkin",2260,"r",-82,150,0]];
-$("side").innerHTML=SIDE.map(([n,tp,s,o,w,r])=>`<img src="${im(n)}" alt="" style="top:${tp}px;${s==="l"?"left":"right"}:${o}px;width:${w}px;transform:rotate(${r}deg)">`).join("");
+// gentle floating: each piece gets its own speed and starting point
+const fl=(i,base)=>`--t:${(base+(i*7%5)*.45).toFixed(2)}s;--d:-${(i*1.3%4).toFixed(1)}s;`;
+$("side").innerHTML=SIDE.map(([n,tp,s,o,w,r],i)=>`<img class="bob" src="${im(n)}" alt="" style="${fl(i,4.5)}top:${tp}px;${s==="l"?"left":"right"}:${o}px;width:${w}px;transform:rotate(${r}deg)">`).join("");
 const LEAF=[[50.77,1.37,9],[58.26,5.59,27],[64.64,13.62,45],[69.27,24.68,63],[71.71,37.67,81],[71.71,51.33,99],[69.27,64.32,117],[64.64,75.38,135],[58.26,83.41,153],[50.77,87.63,171],[42.89,87.63,189],[35.39,83.41,207],[29.01,75.38,225],[24.38,64.32,243],[21.94,51.33,261],[21.94,37.67,279],[24.38,24.68,297],[29.01,13.62,315],[35.39,5.59,333],[42.89,1.37,351]];
 const RING=[["tomato",46.15,1.67,7.69,0],["cherries",54.65,6.82,5.19,6],["broccoli",60.28,9.62,7.69,13],["blueberries",66.38,21.6,5.19,19],["lemon",69.02,30.46,7.69,25],["radish",70.87,45.5,5.19,31],["eggplant",69.02,56.21,7.69,38],["peapod",66.38,69.4,5.19,44],["strawberry",60.28,77.04,7.69,50],["flower",54.65,84.18,5.19,57],["grapes",46.15,85,7.69,63],["cherries",40.15,84.18,5.19,69],["pear",32.02,77.04,7.69,76],["blueberries",28.42,69.4,5.19,82],["carrot",23.29,56.21,7.69,88],["radish",23.94,45.5,5.19,94],["tomato",23.29,30.46,7.69,101],["peapod",28.42,21.6,5.19,107],["lemon",32.02,9.62,7.69,113],["flower",40.15,6.82,5.19,120]];
 const SEATS=[[4.9,18.17,-7,-14],[4.9,62.33,6,12],[82.79,18.17,7,14],[82.79,62.33,-6,-12]];
 function drawDeco(){
   let h=LEAF.map(([l,tp,r])=>`<img src="${im("leaf")}" alt="" style="left:${l}%;top:${tp}%;width:6.35%;transform:rotate(${r}deg)">`).join("");
-  h+=RING.map(([n,l,tp,w,r])=>`<img src="${im(n)}" alt="" style="left:${l}%;top:${tp}%;width:${w}%;transform:rotate(${r}deg)">`).join("");
+  h+=RING.map(([n,l,tp,w,r],i)=>`<img${i%2?"":` class="bobs"`} src="${im(n)}" alt="" style="${i%2?"":fl(i,4)}left:${l}%;top:${tp}%;width:${w}%;transform:rotate(${r}deg)">`).join("");
   h+=SEATS.map(([l,tp,r1,r2],i)=>{const s=STY[i],name=P[i];
     return `<div class="mat" style="left:${l}%;top:${tp}%;width:13.85%;height:24%;background:${s.mat};transform:rotate(${r1}deg)"></div>`+
     `<div class="dish" style="left:${l-.19}%;top:${tp}%;width:12.69%;height:22%"></div>`+
-    `<img src="${im(s.icon)}" alt="" style="left:${l+3.08}%;top:${tp+5.66}%;width:6.15%;transform:rotate(${r2}deg)">`+
+    `<img class="bobs" src="${im(s.icon)}" alt="" style="${fl(i+3,3.8)}left:${l+3.08}%;top:${tp+5.66}%;width:6.15%;transform:rotate(${r2}deg)">`+
     `<img src="${im("fork")}" alt="" style="left:${l-2.69}%;top:${tp+2.66}%;width:1.63%;height:16.67%">`+
     `<img src="${im("knife")}" alt="" style="left:${l+13.37}%;top:${tp+2.66}%;width:1.63%;height:16.67%">`+
     (name?`<div class="tag" style="left:${l+6.16}%;top:${tp+24.66}%;--r:${r1>0?2.4:-2.8}deg">${esc(name)}</div>`:"")}).join("");

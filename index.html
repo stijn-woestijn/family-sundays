@@ -26,6 +26,10 @@ a{color:var(--ink)}a:hover{color:var(--rust)}
 .wrap{position:relative;max-width:1040px;margin:0 auto}
 .side{position:absolute;inset:0;pointer-events:none;clip-path:inset(0 -400px)}
 .side img{position:absolute}
+.bob{animation:bob var(--t,5s) ease-in-out var(--d,0s) infinite alternate;will-change:translate}
+.bobs{animation:bobs var(--t,5s) ease-in-out var(--d,0s) infinite alternate;will-change:translate}
+@keyframes bob{from{translate:0 0}to{translate:0 -8px}}
+@keyframes bobs{from{translate:0 .25cqw}to{translate:0 -.45cqw}}
 main{position:relative;z-index:1;background:var(--cream);border-radius:40px;padding:0 clamp(20px,5vw,56px) 48px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
@@ -256,6 +260,6 @@ footer .ic{display:flex;gap:14px}footer .ic img{width:32px}
 <div class="toast" id="toast"></div>
 
 
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>
