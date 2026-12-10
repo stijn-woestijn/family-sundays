@@ -156,7 +156,7 @@ let tt;function toast(k){const e=$("toast");e.textContent=t(k);e.classList.add("
 // ---- popups: slide and spring in, fade out ----
 let lastFocus=null;
 function openOv(ov,focusSel){lastFocus=document.activeElement;ov.classList.add("on");void ov.offsetWidth;requestAnimationFrame(()=>ov.classList.add("show"));setTimeout(()=>{const f=ov.querySelector(focusSel);f&&f.focus()},120)}
-function closeOv(ov){ov.classList.remove("show");setTimeout(()=>{if(!ov.classList.contains("show"))ov.classList.remove("on")},320);lastFocus&&lastFocus.focus&&lastFocus.focus()}
+function closeOv(ov){ov.classList.remove("show");setTimeout(()=>{if(!ov.classList.contains("show"))ov.classList.remove("on")},220);lastFocus&&lastFocus.focus&&lastFocus.focus()}
 
 function openSheet(k){
   const d=ALL.find(x=>key(x)===k);if(!d)return;
@@ -165,7 +165,7 @@ function openSheet(k){
   $("sh").textContent=nice(d)+" "+d.getFullYear();
   $("shsug").textContent=r&&r.sug?t("sugLine",r.sug):t("who");
   $("memo").value=e.note||"";$("off").checked=!!e.off;
-  $("picks").innerHTML=P.map((p,i)=>`<button type="button" data-p="${esc(p)}" aria-pressed="${sel===p}" style="background:${sty(p).pastel};transition-delay:${60+i*70}ms;animation-delay:${60+i*70}ms">${r&&r.sug===p?`<span class="badge">${t("suggested")}</span>`:""}<img src="${im(sty(p).icon)}" alt="">${esc(p)}</button>`).join("");
+  $("picks").innerHTML=P.map((p,i)=>`<button type="button" data-p="${esc(p)}" aria-pressed="${sel===p}" style="background:${sty(p).pastel};transition-delay:${30+i*40}ms;animation-delay:${30+i*40}ms">${r&&r.sug===p?`<span class="badge">${t("suggested")}</span>`:""}<img src="${im(sty(p).icon)}" alt="">${esc(p)}</button>`).join("");
   openOv($("ov"),"#picks button");
 }
 function updatePicks(){$("picks").querySelectorAll("button[data-p]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.p===sel)))}
