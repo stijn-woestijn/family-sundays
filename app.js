@@ -19,7 +19,7 @@ en:{fam:"FAMILY",sun:"SUNDAYS",tag:"Every other Sunday.<br>Who's bringing lunch?
   no26:"No tally for 2026",no26p:"The count starts fresh on 1 January 2027, so the December Sundays don't count toward anyone's total. You can still sign up for them below.",
   planned:(p,d)=>p+" planned · "+d+" done",nothing:"Nothing planned yet",
   fair:(n,y,f)=>n+" Family Sundays in "+y+", so a fair share is about "+f+" each. Every empty plate fills with your produce when you sign up.",
-  noFS:"No Family Sunday",skipped:"Skipped this time",brought:"brought lunch",isBringing:"is bringing lunch",nobody:"Nobody signed up",open:"Open",
+  noFS:"No Family Sunday",skippedT:"Skipped",noFSsub:"No Family Sunday this time",brought:"brought lunch",isBringing:"is bringing lunch",nobody:"Nobody signed up",open:"Open",
   who:"Who's bringing lunch?",sugLine:n=>"Who's bringing lunch? It's "+n+"'s turn to keep it even.",suggested:"Suggested",
   saved:"Saved",cleared:"Cleared",saveFail:"Couldn't save. Check your connection and try again.",badCode:"That code doesn't look right.",
   noDb:"The shared schedule isn't connected to its database yet.",connecting:"Connecting to the shared schedule…",unreach:"Couldn't reach the database. Check your connection and reload.",
@@ -34,7 +34,7 @@ nl:{fam:"FAMILIE",sun:"ZONDAGEN",tag:"Om de twee weken op zondag.<br>Wie zorgt e
   no26:"Geen telling voor 2026",no26p:"De telling begint opnieuw op 1 januari 2027, dus de zondagen in december tellen voor niemand mee. Je kan je er hieronder wel nog voor inschrijven.",
   planned:(p,d)=>p+" gepland · "+d+" gedaan",nothing:"Nog niets gepland",
   fair:(n,y,f)=>n+" familiezondagen in "+y+", dus eerlijk verdeeld is dat ongeveer "+f+" per persoon. Elk leeg bordje vult zich met jouw groente als je je inschrijft.",
-  noFS:"Geen familiezondag",skipped:"Deze keer overgeslagen",brought:"zorgde voor het eten",isBringing:"zorgt voor het eten",nobody:"Niemand ingeschreven",open:"Nog vrij",
+  noFS:"Geen familiezondag",skippedT:"Overgeslagen",noFSsub:"Deze keer geen familiezondag",brought:"zorgde voor het eten",isBringing:"zorgt voor het eten",nobody:"Niemand ingeschreven",open:"Nog vrij",
   who:"Wie zorgt er voor het eten?",sugLine:n=>"Wie zorgt er voor het eten? "+n+" is aan de beurt om het eerlijk te houden.",suggested:"Voorgesteld",
   saved:"Opgeslagen",cleared:"Gewist",saveFail:"Opslaan is niet gelukt. Controleer je verbinding en probeer opnieuw.",badCode:"Die code klopt niet.",
   noDb:"De planning is nog niet verbonden met de databank.",connecting:"Verbinden met de gedeelde planning…",unreach:"De databank is niet bereikbaar. Controleer je verbinding en herlaad de pagina.",
@@ -52,8 +52,9 @@ const $=id=>document.getElementById(id);
 const today=new Date();today.setHours(0,0,0,0);
 const ALL=[];for(let k=0;k<=110;k++){const d=new Date(2026,11,13+14*k);ALL.push(d)}
 const nextSun=ALL.find(d=>d>=today)||ALL[ALL.length-1];
-const years=[...new Set(ALL.map(d=>d.getFullYear()))].filter(y=>y<=Math.max(2027,today.getFullYear()+1));
-let year=nextSun.getFullYear(),data={},db=null,live=false,cur=null,sel="",FS=null,P=[],statusKey="";
+// One planning year: 2027, then whatever the current year is. Leftover Sundays of the year before still show while they are coming up.
+const year=Math.max(2027,today.getFullYear());
+let data={},db=null,live=false,cur=null,sel="",FS=null,P=[],statusKey="";
 const S_={};const sty=p=>S_[p]||STY[0];
 function setPeople(names){P=names.filter(n=>typeof n==="string"&&n).slice(0,8);P.forEach((n,i)=>S_[n]=STY[i%4])}
 const LS="family-sundays-code";
@@ -110,7 +111,6 @@ const nice=d=>t("sunday",d.getDate(),t("months")[d.getMonth()]);
 const fork=`<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8a2 2 0 0 0 2 2v8"></path><path d="M5 3v5a2 2 0 0 0 4 0V3"></path><path d="M17 21V3c-2 1-3 4-3 7s1 4 3 4"></path></svg>`;
 
 function render(){
-  document.querySelectorAll("[data-yrs]").forEach(g=>{g.setAttribute("aria-label",t("year"));g.innerHTML=years.map(y=>`<button type="button" data-y="${y}" aria-pressed="${y===year}">${y}</button>`).join("")});
   if(!P.length)return;
   const MON=t("months"),S=stats(year);
   // next Sunday card: neutral until someone has signed up
@@ -124,9 +124,7 @@ function render(){
   $("next").innerHTML=`<div class="nxt" style="background:${has?s.pastel:"#EADFCD"}"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div class="kick disp" id="up-next">${t("next")}</div><div class="pill">${days===0?t("today"):days===1?t("tomorrow"):t("inDays",days)}</div></div><h2 class="disp">${nice(nextSun)}</h2>${has?`<img src="${im(s.icon)}" alt="">`:`<img src="${im("leaf")}" alt="" style="opacity:.35">`}</div>`+
     `<div class="nxb">${body}<div class="go"><button type="button" class="btn ${has||N.e.off?"ghost":""}" data-k="${N.k}" ${live?"":"disabled"}>${fork}<span>${has||N.e.off?t("change"):t("bring")}</span></button></div></div>`;
   // people tiles
-  if(year<2027){
-    $("ppl").innerHTML=`<div class="no26"><h3 class="disp">${t("no26")}</h3><p>${t("no26p")}</p></div>`;
-  }else{
+  {
     const slots=Math.max(1,Math.ceil(S.fair));
     $("ppl").innerHTML=`<div class="tiles">`+P.map(p=>{const x=S.c[p],st=sty(p),n=x.done+x.plan;
       let sl="";for(let i=0;i<Math.max(slots,n);i++)sl+=i<n?`<div class="slot f"><img src="${im(st.icon)}" alt=""></div>`:`<div class="slot" style="border-color:${st.dash}"></div>`;
@@ -136,11 +134,12 @@ function render(){
   // schedule: colours only appear once a date is taken
   $("sched").textContent=year;
   $("legend").innerHTML=P.map(p=>`<div class="chip" style="background:${sty(p).pastel}"><img src="${im(sty(p).icon)}" alt="">${esc(p)}</div>`).join("");
-  const months=[];S.rows.forEach(r=>{let m=months[months.length-1];if(!m||m.i!==r.d.getMonth()){m={i:r.d.getMonth(),rows:[]};months.push(m)}m.rows.push(r)});
-  $("months").innerHTML=months.map(m=>`<div class="mo"><div class="moh"><img src="${im(SEASON[m.i])}" alt=""><h3 class="disp">${MON[m.i]}</h3></div>`+m.rows.map(r=>{
+  const early=[];for(let y=2026;y<year;y++)early.push(...stats(y).rows.filter(r=>!r.past));
+  const months=[];[...early,...S.rows].forEach(r=>{let m=months[months.length-1];if(!m||m.i!==r.d.getMonth()||m.y!==r.d.getFullYear()){m={i:r.d.getMonth(),y:r.d.getFullYear(),rows:[]};months.push(m)}m.rows.push(r)});
+  $("months").innerHTML=months.map(m=>`<div class="mo"><div class="moh"><img src="${im(SEASON[m.i])}" alt=""><h3 class="disp">${MON[m.i]}${m.y!==year?" "+m.y:""}</h3></div>`+m.rows.map(r=>{
     const h=r.e.host,hs=P.includes(h),d=r.d.getDate();let ti,sub="",st=null,cls="row",rs,cs,btn="";
     const memo=r.e.note?esc(r.e.note):"";
-    if(r.e.off){ti=t("noFS");sub=t("skipped")+(memo?" · "+memo:"");rs="background:#F6EFE4;border-color:#EADFCD";cs="background:#fff";cls+=" t"}
+    if(r.e.off){ti=t("skippedT");sub=t("noFSsub")+(memo?" · "+memo:"");rs="background:#F6EFE4;border-color:#EADFCD";cs="background:#fff";cls+=" t"}
     else if(hs){st=sty(h);ti=esc(h);sub=(r.past?t("brought"):t("isBringing"))+(memo?" · "+memo:"");rs=`background:${st.pastel};border-color:${st.pastel}`;cs="background:#fff";cls+=" t"}
     else if(r.past){ti=t("nobody");rs="background:#fff;border-color:#EADFCD";cs="background:#F6EFE4"}
     else{ti=t("open");sub=memo;rs="background:#fff;border-color:#D8CCB8";cs="background:#F6EFE4"}
@@ -182,7 +181,6 @@ async function save(){
 }
 
 document.addEventListener("click",e=>{
-  const y=e.target.closest("button[data-y]");if(y){year=+y.dataset.y;render();return}
   const b=e.target.closest("button[data-k]");if(b&&!b.disabled)openSheet(b.dataset.k);
 });
 $("picks").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(!b)return;sel=sel===b.dataset.p?"":b.dataset.p;if(sel)$("off").checked=false;updatePicks()});

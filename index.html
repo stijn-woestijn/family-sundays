@@ -42,19 +42,13 @@ main{position:relative;z-index:1;background:var(--cream);border-radius:40px;padd
 .fam{font-size:2.3cqw;line-height:1;letter-spacing:.1cqw;color:var(--rust)}
 h1{margin:.3cqw 0 0;font-size:5.4cqw;line-height:1;color:var(--rust)}
 .plate p{margin:1.2cqw 0 0;font-size:1.55cqw;line-height:1.4}
-.yrs{display:inline-flex;gap:.5cqw;margin-top:1.6cqw;padding:.5cqw;background:var(--line);border-radius:999px}
-.yrs button{min-height:44px;padding:0 2cqw;border:0;border-radius:999px;background:transparent;font-size:1.5cqw;font-weight:700}
-.yrs button[aria-pressed=true]{background:var(--ink);color:#fff}
 .gear{position:absolute;right:2.31%;top:4%;width:max(4.23%,40px);aspect-ratio:1;padding:0;border:0;border-radius:50%;background:transparent;display:grid;place-items:center;z-index:2;transition:transform .5s cubic-bezier(.2,1.4,.4,1),background .2s}
 .gear img{width:100%;height:100%}
 .gear:hover,.gear:focus-visible{transform:rotate(72deg) scale(1.12);background:rgba(255,255,255,.6)}
-.yrs2{display:none;justify-content:center;margin-top:18px}
-.yrs2 .yrs{gap:6px;padding:6px}.yrs2 .yrs button{font-size:15px;padding:0 20px}
 @media(max-width:640px){
   body{padding:64px 12px 64px}
-  .fam{font-size:3.6cqw}h1{font-size:6.6cqw}.plate p,.plate .yrs{display:none}
+  .fam{font-size:3.6cqw}h1{font-size:6.6cqw}.plate p{display:none}
   .tag{font-size:2.9cqw;padding:.6cqw 1.6cqw;border-radius:1cqw;transform:translate(-50%,-70%) rotate(var(--r,0deg))}
-  .yrs2{display:flex}
 }
 </style>
 </head>
@@ -70,10 +64,8 @@ h1{margin:.3cqw 0 0;font-size:5.4cqw;line-height:1;color:var(--rust)}
           <div class="fam disp" data-t="fam">FAMILY</div>
           <h1 class="disp" data-t="sun">SUNDAYS</h1>
           <p data-h="tag">Every other Sunday.<br>Who's bringing lunch?</p>
-          <div class="yrs" role="group" aria-label="Year" data-yrs></div>
         </div></div>
       </div>
-      <div class="yrs2"><div class="yrs" role="group" aria-label="Year" data-yrs></div></div>
     </header>
 
 <style>
@@ -87,6 +79,13 @@ h1{margin:.3cqw 0 0;font-size:5.4cqw;line-height:1;color:var(--rust)}
 .codef input{flex:1 1 200px;font:inherit;font-size:16px;padding:12px 16px;border-radius:999px;border:2px solid var(--line);background:var(--cream)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 18px;border-radius:999px;font-size:15px;font-weight:700;border:2px solid var(--ink);background:var(--ink);color:#fff;white-space:nowrap}
 .btn.ghost{background:transparent;color:var(--ink)}
+.btn{transition:transform .25s cubic-bezier(.2,1.6,.4,1),box-shadow .25s ease,background-color .2s,color .2s}
+.btn:not(:disabled):hover{transform:translateY(-3px);box-shadow:0 6px 0 -1px rgba(30,26,22,.25)}
+.btn:not(:disabled):active{transform:translateY(1px) scale(.97);box-shadow:none}
+.btn.ghost:not(:disabled):hover{background:var(--ink);color:#fff}
+.btn svg{transition:transform .35s cubic-bezier(.2,1.6,.4,1)}
+.btn:not(:disabled):hover svg{transform:rotate(-14deg) scale(1.15)}
+.link{transition:color .2s,transform .25s cubic-bezier(.2,1.6,.4,1)}.link:hover{color:var(--rust);transform:translateY(-2px)}
 .btn:disabled{opacity:.5;cursor:default}
 </style>
     <p class="note" id="status" role="status"></p>
@@ -139,7 +138,7 @@ h1{margin:.3cqw 0 0;font-size:5.4cqw;line-height:1;color:var(--rust)}
 .legend{display:flex;flex-wrap:wrap;gap:8px}
 .chip{display:flex;align-items:center;gap:6px;padding:4px 12px 4px 6px;border-radius:999px;font-size:14px;font-weight:700}
 .chip img{width:22px;height:22px}
-.months{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.months{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
 .mo{background:#fff;border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:10px}
 .moh{display:flex;align-items:center;gap:10px;padding:0 4px 4px}
 .moh img{width:34px;height:34px}.moh h3{margin:0;font-size:22px}
@@ -150,8 +149,8 @@ h1{margin:.3cqw 0 0;font-size:5.4cqw;line-height:1;color:var(--rust)}
 .circ span{font-size:18px;line-height:1}
 .circ img{position:absolute;right:-7px;bottom:-5px;width:24px;height:24px}
 .rt{flex:1}
-.rt b{display:block;font-size:15px;line-height:1.25}
-.rt span{display:block;font-size:13px;color:var(--mut);line-height:1.3;overflow-wrap:anywhere}
+.rt b{display:block;font-size:15px;line-height:1.25;overflow-wrap:break-word}
+.rt span{display:block;font-size:13px;color:var(--mut);line-height:1.3;overflow-wrap:break-word}
 .row .btn{flex:none;padding:0 14px;font-size:14px}
 footer{margin-top:56px;display:flex;flex-direction:column;align-items:center;gap:10px}
 footer .ic{display:flex;gap:14px}footer .ic img{width:32px}
@@ -199,11 +198,16 @@ footer .ic{display:flex;gap:14px}footer .ic img{width:32px}
 .picks button{min-height:64px;border-radius:20px;border:3px solid transparent;display:flex;align-items:center;gap:10px;padding:8px 12px;font-family:"Bowlby One",sans-serif;font-size:17px;text-align:left}
 .picks button img{width:38px;height:38px;flex:none}
 .picks button[aria-pressed=true]{border-color:var(--ink)}
+.ov.show .picks button:hover{transform:translateY(-3px);box-shadow:0 6px 0 -1px rgba(30,26,22,.18)}
+.ov.show .picks button:active{transform:scale(.97)}
+.picks button:hover img{transform:rotate(-12deg) scale(1.12);transition:transform .3s cubic-bezier(.2,1.6,.4,1)}
 .picks button{position:relative}
 .badge{position:absolute;top:-9px;right:10px;font-family:"DM Sans",sans-serif;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--ink);color:#fff}
 .langs{display:grid;gap:8px}
 .langs button{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 14px;border-radius:16px;border:3px solid transparent;background:#fff;font-weight:700;font-size:16px;text-align:left}
 .langs button[aria-checked=true]{border-color:var(--ink)}
+.langs button{transition:transform .25s cubic-bezier(.2,1.6,.4,1),box-shadow .25s}
+.langs button:hover{transform:translateY(-2px);box-shadow:0 5px 0 -1px rgba(30,26,22,.15)}
 .fl{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--line);font-family:"Bowlby One",sans-serif;font-size:12px}
 :lang(nl) h1{font-size:4.7cqw}
 @media(max-width:640px){:lang(nl) h1{font-size:5.4cqw}}
@@ -235,7 +239,7 @@ footer .ic{display:flex;gap:14px}footer .ic img{width:32px}
       <div style="font-weight:700;font-size:15px" data-t="lang">Language</div>
       <div class="langs" role="radiogroup" aria-labelledby="sth">
         <button type="button" role="radio" data-lang="en"><span class="fl" aria-hidden="true">EN</span>English</button>
-        <button type="button" role="radio" data-lang="nl"><span class="fl" aria-hidden="true">NL</span>Nederlands (Vlaams)</button>
+        <button type="button" role="radio" data-lang="nl"><span class="fl" aria-hidden="true">NL</span>Nederlands</button>
       </div>
     </div>
     <div class="acts fld"><button class="btn" id="sclose" type="button" data-t="close">Close</button></div>
