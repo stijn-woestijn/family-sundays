@@ -187,7 +187,7 @@ document.addEventListener("click",e=>{
 $("picks").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(!b)return;sel=sel===b.dataset.p?"":b.dataset.p;if(sel)$("off").checked=false;updatePicks()});
 $("off").addEventListener("change",()=>{if($("off").checked){sel="";updatePicks()}});
 $("cancel").addEventListener("click",close);
-function placeTip(){const tip=$("tip");tip.style.left="-12px";tip.style.setProperty("--ax","22px");const r=tip.getBoundingClientRect(),over=r.right-(document.documentElement.clientWidth-16);if(over>0){tip.style.left=(-12-over)+"px";tip.style.setProperty("--ax",(22+over)+"px")}}
+function placeTip(){const tip=$("tip");tip.style.left="-10px";tip.style.setProperty("--ax","16px");const r=tip.getBoundingClientRect(),over=r.right-(document.documentElement.clientWidth-16);if(over>0){tip.style.left=(-10-over)+"px";tip.style.setProperty("--ax",(16+over)+"px")}}
 const setInfo=o=>{if(o)placeTip();$("info").classList.toggle("open",o);$("ib").setAttribute("aria-expanded",String(o))};
 $("info").addEventListener("mouseenter",placeTip);
 $("ib").addEventListener("click",e=>{e.stopPropagation();setInfo(!$("info").classList.contains("open"))});
