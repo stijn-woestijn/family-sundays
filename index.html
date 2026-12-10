@@ -133,8 +133,15 @@ h1{margin:.3cqw 0 0;font-size:5.4cqw;line-height:1;color:var(--rust)}
 .sch{margin-top:72px}
 .shd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px}
 .shd h2{margin:2px 0 0;font-size:64px;line-height:1;color:var(--rust)}
-.shd .side2{max-width:420px;display:flex;flex-direction:column;gap:10px}
-.shd p{margin:0;font-size:14px;line-height:1.5;color:var(--mut)}
+.shd .side2{max-width:420px;display:flex;flex-direction:column;gap:10px;align-self:flex-end}
+.ttl{display:flex;align-items:center;gap:14px}
+.info{position:relative;display:inline-flex}
+.ib{width:32px;height:32px;padding:0;border-radius:50%;border:2px solid var(--brown);background:#fff;color:var(--brown);font-family:"Bowlby One",sans-serif;font-size:15px;line-height:1;display:grid;place-items:center;transition:transform .18s cubic-bezier(.2,1.6,.4,1),background .15s,color .15s}
+.ib::after{content:"";position:absolute;inset:-6px}
+.ib:hover,.info.open .ib{transform:scale(1.12);background:var(--brown);color:#fff}
+.tip{position:absolute;left:-12px;top:calc(100% + 12px);width:min(320px,calc(100vw - 48px));padding:12px 16px;border-radius:16px;background:var(--ink);color:#fff;font-size:14px;line-height:1.5;z-index:5;opacity:0;visibility:hidden;transform:translateY(-6px) scale(.96);transform-origin:24px 0;transition:opacity .16s ease,transform .22s cubic-bezier(.2,1.5,.4,1),visibility 0s .22s}
+.tip::before{content:"";position:absolute;left:var(--ax,22px);top:-6px;width:14px;height:14px;background:var(--ink);transform:rotate(45deg);border-radius:2px}
+.info.open .tip,.info:hover .tip{opacity:1;visibility:visible;transform:none;transition:opacity .16s ease,transform .22s cubic-bezier(.2,1.5,.4,1),visibility 0s}
 .legend{display:flex;flex-wrap:wrap;gap:8px}
 .chip{display:flex;align-items:center;gap:6px;padding:4px 12px 4px 6px;border-radius:999px;font-size:14px;font-weight:700}
 .chip img{width:22px;height:22px}
@@ -161,11 +168,12 @@ footer .ic{display:flex;gap:14px}footer .ic img{width:32px}
       <div class="shd">
         <div>
           <div class="kick disp" data-t="sched">THE SCHEDULE</div>
-          <h2 class="disp" id="sched">2027</h2>
+          <div class="ttl"><h2 class="disp" id="sched">2027</h2>
+            <span class="info" id="info"><button type="button" class="ib" id="ib" aria-expanded="false" aria-describedby="tip" data-ta="howLabel">i</button><span class="tip" id="tip" role="tooltip" data-t="how"></span></span>
+          </div>
         </div>
         <div class="side2">
-          <p data-t="how">When you sign up, we suggest whoever has the fewest Sundays this year, then whoever hosted longest ago. Anyone can still take any date.</p>
-          <div class="legend" id="legend"></div>
+                    <div class="legend" id="legend"></div>
         </div>
       </div>
       <div class="months" id="months"></div>
@@ -248,6 +256,6 @@ footer .ic{display:flex;gap:14px}footer .ic img{width:32px}
 <div class="toast" id="toast"></div>
 
 
-<script src="app.js?v=5"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

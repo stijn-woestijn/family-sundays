@@ -11,7 +11,7 @@ const SEASON=["sprouts","parsnip","leek","asparagus","radish","strawberry","cher
 const T={
 en:{fam:"FAMILY",sun:"SUNDAYS",tag:"Every other Sunday.<br>Who's bringing lunch?",chair:"Pull up a chair",enter:"Enter your family code to see the schedule.",codeph:"Family code",openbtn:"Open",
   sched:"THE SCHEDULE",how:"When you sign up, we suggest whoever has the fewest Sundays this year, then whoever hosted longest ago. Anyone can still take any date.",chg:"Change family code",
-  memo:"What's for lunch? (optional)",memoph:"e.g. lasagne and salad",offl:"Not happening this time (won't count)",cancel:"Cancel",save:"Save",settings:"Settings",lang:"Language",close:"Close",year:"Year",
+  memo:"What's for lunch? (optional)",memoph:"e.g. lasagne and salad",offl:"Not happening this time (won't count)",cancel:"Cancel",save:"Save",howLabel:"How suggestions work",settings:"Settings",lang:"Language",close:"Close",year:"Year",
   months:["January","February","March","April","May","June","July","August","September","October","November","December"],
   sunday:(d,m)=>"Sunday "+d+" "+m,next:"NEXT FAMILY SUNDAY",today:"today",tomorrow:"tomorrow",inDays:n=>"in "+n+" days",
   offBig:"No Family Sunday this time",offSmall:"This one is skipped and doesn't count.",bringing:n=>n+" is bringing lunch",sorted:"Sorted. See you on Sunday.",
@@ -26,7 +26,7 @@ en:{fam:"FAMILY",sun:"SUNDAYS",tag:"Every other Sunday.<br>Who's bringing lunch?
   slow:"Still loading the shared schedule. Check your connection.",wrong:"That family code doesn't work. Tap 'Change family code' below to try again.",loadFail:"Couldn't load the shared schedule. Try reloading the page."},
 nl:{fam:"FAMILIE",sun:"ZONDAGEN",tag:"Om de twee weken op zondag.<br>Wie zorgt er voor het eten?",chair:"Schuif mee aan tafel",enter:"Geef jullie familiecode in om de planning te zien.",codeph:"Familiecode",openbtn:"Openen",
   sched:"DE PLANNING",how:"Bij het inschrijven stellen we voor wie dit jaar de minste zondagen heeft, en daarna wie het langst geleden aan de beurt was. Iedereen mag eender welke datum nemen.",chg:"Familiecode wijzigen",
-  memo:"Wat staat er op het menu? (optioneel)",memoph:"bv. lasagne met een slaatje",offl:"Deze keer geen familiezondag (telt niet mee)",cancel:"Annuleren",save:"Opslaan",settings:"Instellingen",lang:"Taal",close:"Sluiten",year:"Jaar",
+  memo:"Wat staat er op het menu? (optioneel)",memoph:"bv. lasagne met een slaatje",offl:"Deze keer geen familiezondag (telt niet mee)",cancel:"Annuleren",save:"Opslaan",howLabel:"Hoe de suggesties werken",settings:"Instellingen",lang:"Taal",close:"Sluiten",year:"Jaar",
   months:["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"],
   sunday:(d,m)=>"Zondag "+d+" "+m,next:"VOLGENDE FAMILIEZONDAG",today:"vandaag",tomorrow:"morgen",inDays:n=>"binnen "+n+" dagen",
   offBig:"Deze keer geen familiezondag",offSmall:"Deze zondag wordt overgeslagen en telt niet mee.",bringing:n=>n+" zorgt voor het eten",sorted:"In orde. Tot zondag!",
@@ -187,13 +187,18 @@ document.addEventListener("click",e=>{
 $("picks").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(!b)return;sel=sel===b.dataset.p?"":b.dataset.p;if(sel)$("off").checked=false;updatePicks()});
 $("off").addEventListener("change",()=>{if($("off").checked){sel="";updatePicks()}});
 $("cancel").addEventListener("click",close);
+function placeTip(){const tip=$("tip");tip.style.left="-12px";tip.style.setProperty("--ax","22px");const r=tip.getBoundingClientRect(),over=r.right-(document.documentElement.clientWidth-16);if(over>0){tip.style.left=(-12-over)+"px";tip.style.setProperty("--ax",(22+over)+"px")}}
+const setInfo=o=>{if(o)placeTip();$("info").classList.toggle("open",o);$("ib").setAttribute("aria-expanded",String(o))};
+$("info").addEventListener("mouseenter",placeTip);
+$("ib").addEventListener("click",e=>{e.stopPropagation();setInfo(!$("info").classList.contains("open"))});
+document.addEventListener("click",e=>{if(!e.target.closest("#info"))setInfo(false)});
 $("save").addEventListener("click",save);
 $("ov").addEventListener("click",e=>{if(e.target.id==="ov")close()});
 $("gear").addEventListener("click",()=>openOv($("ovs"),".langs button[aria-checked=true]"));
 $("sclose").addEventListener("click",()=>closeOv($("ovs")));
 $("ovs").addEventListener("click",e=>{if(e.target.id==="ovs")closeOv($("ovs"))});
 document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>{LANG=b.dataset.lang;try{localStorage.setItem(LL,LANG)}catch(x){}applyLang()}));
-document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if($("ovs").classList.contains("show"))closeOv($("ovs"));else if(cur)close()});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;setInfo(false);if($("ovs").classList.contains("show"))closeOv($("ovs"));else if(cur)close()});
 $("codef").addEventListener("submit",e=>{e.preventDefault();const v=$("code").value.trim();if(!/^[A-Za-z0-9_-]{10,64}$/.test(v)){toast("badCode");return}try{localStorage.setItem(LS,v)}catch(x){}location.reload()});
 $("chg").addEventListener("click",()=>{try{localStorage.removeItem(LS)}catch(x){}location.reload()});
 
