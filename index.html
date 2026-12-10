@@ -18,13 +18,14 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0}
-body{background:var(--rust);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip;padding:88px 20px 96px}
+html{overflow-x:clip}
+body{background-color:var(--rust);background-image:radial-gradient(ellipse 70% 55% at 50% 0%,rgba(255,196,120,.38),transparent 70%),repeating-linear-gradient(90deg,rgba(110,35,8,.16) 0 56px,transparent 56px 112px),repeating-linear-gradient(0deg,rgba(110,35,8,.16) 0 56px,transparent 56px 112px);background-position:center top;background-repeat:no-repeat,repeat,repeat;background-size:100% 900px,auto,auto;color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip;padding:88px 20px 96px}
 button{font-family:inherit;cursor:pointer;color:inherit}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #F2CB4C;outline-offset:2px}
 a{color:var(--ink)}a:hover{color:var(--rust)}
 .disp{font-family:"Bowlby One","Arial Black",sans-serif;font-weight:400}
 .wrap{position:relative;max-width:1040px;margin:0 auto}
-.side{position:absolute;inset:0;pointer-events:none;clip-path:inset(0 -400px)}
+.side{position:absolute;inset:0;pointer-events:none;overflow-x:visible;overflow-y:clip}
 .side img{position:absolute}
 .bob{animation:bob var(--t,5s) ease-in-out var(--d,0s) infinite alternate;will-change:translate}
 .bobs{animation:bobs var(--t,5s) ease-in-out var(--d,0s) infinite alternate;will-change:translate}
