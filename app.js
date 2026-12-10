@@ -50,7 +50,8 @@ const key=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 const today=new Date();today.setHours(0,0,0,0);
-const ALL=[];for(let k=0;k<=110;k++){const d=new Date(2026,11,13+14*k);ALL.push(d)}
+// Planning starts in 2027: the first Family Sunday shown is 10 January 2027 (still every other Sunday from 13 December 2026).
+const ALL=[];for(let k=2;k<=110;k++){const d=new Date(2026,11,13+14*k);ALL.push(d)}
 const nextSun=ALL.find(d=>d>=today)||ALL[ALL.length-1];
 // One planning year: 2027, then whatever the current year is. Leftover Sundays of the year before still show while they are coming up.
 const year=Math.max(2027,today.getFullYear());
@@ -134,7 +135,7 @@ function render(){
   // schedule: colours only appear once a date is taken
   $("sched").textContent=year;
   $("legend").innerHTML=P.map(p=>`<div class="chip" style="background:${sty(p).pastel}"><img src="${im(sty(p).icon)}" alt="">${esc(p)}</div>`).join("");
-  const early=[];for(let y=2026;y<year;y++)early.push(...stats(y).rows.filter(r=>!r.past));
+  const early=[];for(let y=2027;y<year;y++)early.push(...stats(y).rows.filter(r=>!r.past));
   const months=[];[...early,...S.rows].forEach(r=>{let m=months[months.length-1];if(!m||m.i!==r.d.getMonth()||m.y!==r.d.getFullYear()){m={i:r.d.getMonth(),y:r.d.getFullYear(),rows:[]};months.push(m)}m.rows.push(r)});
   $("months").innerHTML=months.map(m=>`<div class="mo"><div class="moh"><img src="${im(SEASON[m.i])}" alt=""><h3 class="disp">${MON[m.i]}${m.y!==year?" "+m.y:""}</h3></div>`+m.rows.map(r=>{
     const h=r.e.host,hs=P.includes(h),d=r.d.getDate();let ti,sub="",st=null,cls="row",rs,cs,btn="";
